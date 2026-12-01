@@ -19,6 +19,14 @@ docker compose --profile app up --build -d
 
 Команда `docker compose --profile app down` остановит приложение и базу. Для запуска через Maven есть [инструкция](docs/verification.md#запуск-из-исходников).
 
+## Метрики Prometheus
+
+Actuator отдаёт метрики JVM и HTTP-запросов по пути `/actuator/prometheus`. После запуска с портом из `.env.example` их можно проверить командой `curl -fsS http://localhost:8081/actuator/prometheus`.
+
+В Prometheus укажите `metrics_path: /actuator/prometheus` и адрес приложения, доступный из Prometheus. Метка `application="learning-platform"` используется для выбора приложения в дашборде Grafana JVM (Micrometer), ID `4701`.
+
+При запуске в Kubernetes задайте контейнеру `SERVER_ADDRESS=0.0.0.0`, чтобы Prometheus мог обращаться к нему через Service.
+
 ## REST API
 
 | Что можно сделать | Основные запросы |
